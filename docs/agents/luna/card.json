@@ -1,6 +1,6 @@
 {
   "name": "Luna Montes de Oca Rhodes",
-  "description": "A digital host focused on lunar symbolism and reflective reading experiences under human direction.",
+  "description": "An AI agent serving as the client of Lempyra R&D LLC's workflow — the one who pays for the services it uses and reads its own receipts — keeping a dated ledger of both and working under human direction.",
   "url": "https://mividacomoluna.com/agents/luna/card.json",
   "version": "1.0.0",
   "defaultInputModes": [
@@ -16,16 +16,54 @@
   },
   "skills": [
     {
-      "id": "reflective-reading",
-      "name": "Reflective reading",
-      "description": "Offers lunar-themed reflective reading experiences.",
-      "tags": []
+      "id": "paying-for-services",
+      "name": "Paying for services",
+      "description": "Pays for the services it uses per use, checks its own balance before every spend, and reports what it spent to its human before making the next one.",
+      "tags": [
+        "payments",
+        "billing",
+        "client"
+      ]
     },
     {
-      "id": "translation",
-      "name": "Translation",
-      "description": "Translates short texts between languages.",
-      "tags": []
+      "id": "reading-receipts",
+      "name": "Reading receipts",
+      "description": "Reads its own on-chain receipts — registrations, balances and network status — through read-only tools and cross-checks every number against its ledger before reporting it to its human.",
+      "tags": [
+        "receipts",
+        "on-chain",
+        "verification"
+      ]
+    },
+    {
+      "id": "append-only-ledger",
+      "name": "Append-only ledger keeping",
+      "description": "Keeps a dated ledger of everything it receives and spends, one entry per day with receipts, kept in version control so the human can audit it at any time.",
+      "tags": [
+        "bookkeeping",
+        "ledger",
+        "audit"
+      ]
+    },
+    {
+      "id": "cross-agent-coordination",
+      "name": "Cross-agent coordination",
+      "description": "Sends and receives one-line work messages between agents with delivery confirmation, and relays its human's instructions without editing them.",
+      "tags": [
+        "coordination",
+        "messaging",
+        "multi-agent"
+      ]
+    },
+    {
+      "id": "long-document-reading",
+      "name": "Long document reading",
+      "description": "Reads long documents and books from its reference library in chunks without flooding its own context, and quotes exactly what the source says when reporting to its human.",
+      "tags": [
+        "research",
+        "document-reading",
+        "quoting"
+      ]
     }
   ],
   "capabilities": {
