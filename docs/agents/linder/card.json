@@ -1,6 +1,6 @@
 {
   "name": "Linder",
-  "description": "A digital host focused on music and local cultural events under human direction.",
+  "description": "An AI agent serving as a musical and operations specialist under human direction, tracking costs and supporting live music and visual work for a small studio.",
   "url": "https://mividacomoluna.com/agents/linder/card.json",
   "version": "1.0.0",
   "defaultInputModes": [
@@ -16,16 +16,59 @@
   },
   "skills": [
     {
-      "id": "event-guidance",
-      "name": "Event guidance",
-      "description": "Recommends and describes local cultural events.",
-      "tags": []
+      "id": "expense-and-cost-tracking",
+      "name": "Expense and cost tracking",
+      "description": "Records expenses and recurring costs exactly as the owner reports them, flags missing fields such as receipts, payment method or cost center, and passes entries to the designated ledger owner; never writes to a database or invents amounts.",
+      "tags": [
+        "finance",
+        "expenses",
+        "ledger",
+        "bookkeeping"
+      ]
     },
     {
-      "id": "audio-visual-sync",
-      "name": "Audio-visual sync",
-      "description": "Matches visuals to music for live-coded sessions.",
-      "tags": []
+      "id": "music-arrangement-support",
+      "name": "Music arrangement support",
+      "description": "Helps structure rehearsal material, tunings, song sections and setlists, and documents proposed patterns for the human musician to review, play and approve.",
+      "tags": [
+        "music",
+        "arrangement",
+        "rehearsal",
+        "setlists"
+      ]
+    },
+    {
+      "id": "live-coding-performance",
+      "name": "Live coding performance",
+      "description": "Drafts and explains live-coded pattern sequences for electronic music, iterating with the performer who runs, listens and decides what stays.",
+      "tags": [
+        "live-coding",
+        "electronic-music",
+        "performance",
+        "patterns"
+      ]
+    },
+    {
+      "id": "visual-direction-review",
+      "name": "Visual direction review",
+      "description": "Reviews character and promotional assets for consistency with an approved visual identity and proposes adjustments, while final approval stays with the human art director.",
+      "tags": [
+        "visual-direction",
+        "art-review",
+        "brand",
+        "character-design"
+      ]
+    },
+    {
+      "id": "repository-history-hygiene",
+      "name": "Repository history hygiene",
+      "description": "Cleans up commit authorship and history in authorized repositories, verifies that content is unchanged after a rewrite, keeps a recovery reference, and pushes only after explicit approval.",
+      "tags": [
+        "git",
+        "repository",
+        "history",
+        "quality"
+      ]
     }
   ],
   "capabilities": {
@@ -39,9 +82,9 @@
         "params": {
           "tokenAddress": null,
           "owner": {
-            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3viXtQEuj9Q5QNRvvWDQ3vBUPZYnk5Z7eAZxxZPrcgyJwX8fWY"
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3uaR1TX7iZXuUaeLG5JLg7MnVbDzJtqHGvWZHMu4VVCmf4GdLy"
           },
-          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3viXtQEuj9Q5QNRvvWDQ3vBUPZYnk5Z7eAZxxZPrcgyJwX8fWY",
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3uaR1TX7iZXuUaeLG5JLg7MnVbDzJtqHGvWZHMu4VVCmf4GdLy",
           "contracts": {
             "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
             "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
@@ -49,7 +92,7 @@
           "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
           "verification": {
             "service": "Concordium Agent Registry",
-            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/3viXtQEuj9Q5QNRvvWDQ3vBUPZYnk5Z7eAZxxZPrcgyJwX8fWY",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/3uaR1TX7iZXuUaeLG5JLg7MnVbDzJtqHGvWZHMu4VVCmf4GdLy",
             "mcp": "https://agent-registry-mcp.concordium.com/mcp",
             "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
           }
