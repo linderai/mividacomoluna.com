@@ -118,7 +118,6 @@ function start(mount, three) {
 const fragmentShader = /* glsl */ `
 uniform vec2 viewport;
 uniform float time, hit, music;
-const float PI = 3.14159265;
 float hash(vec2 p){
   return fract(sin(dot(p,vec2(123.34,456.21)))*43758.5453);
 }
@@ -137,12 +136,13 @@ vec3 body(vec2 p,vec2 center,float radius,float chroma,float energy){
   vec2 q=(p-center)/radius;
   float d=length(q);
   float angle=atan(q.y,q.x);
-  float lava=fbm(vec2(angle*5.8,d*11.-time*.022));
+  vec2 bearing=vec2(cos(angle),sin(angle));
+  float lava=fbm(bearing*(5.8+d*1.3)+vec2(0.,d*10.-time*.022));
   float rim=exp(-abs(d-1.)*14.);
   float rays=exp(-max(d-1.,0.)*8.)*pow(lava,3.)*smoothstep(.92,1.12,d);
   float bloom=exp(-max(d-.94,0.)*4.)*smoothstep(.92,1.1,d);
   vec3 cyan=vec3(.09,.53,1.);
-  vec3 hue=mix(cyan,spectral(lava+angle*.11+time*.004),chroma);
+  vec3 hue=mix(cyan,spectral(lava+sin(angle)*.34+time*.004),chroma);
   vec3 outer=(rim*.9+rays*1.7+bloom*.32)*(hue+vec3(.05,.16,.24));
   vec3 surface=vec3(0.);
   if(d<1.){

@@ -76,6 +76,7 @@
   const envC = $('env');
   const barEls = [...document.querySelectorAll('#bars i')];
   const nowEl = $('now');
+  const deck = document.querySelector('.deck');
 
   const attackSec = () => Math.max(0.001, attackMs / 1000);
 
@@ -288,8 +289,11 @@
         const m = marks.shift();
         barEls.forEach((el, k) => el.classList.toggle('on', k === m.bar));
         nowEl.textContent = 'compás ' + (m.bar + 1);
-        if (m.pulse && parent !== window) {
-          parent.postMessage({ type: "mvcl-attack" }, location.origin);
+        if (m.pulse) {
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            deck.animate([{ boxShadow: "0 0 22px #52caff70" }, { boxShadow: "0 0 0 #52caff00" }], 240);
+          }
+          if (parent !== window) parent.postMessage({ type: "mvcl-attack" }, location.origin);
         }
       }
     }
