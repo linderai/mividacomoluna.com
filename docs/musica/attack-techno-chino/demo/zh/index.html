@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="起音互动实验：浏览器合成的中国风电子音乐，配有包络控制。">
+<title>玉击 · 起音实验</title>
+<link rel="stylesheet" href="../attack-demo.css">
+</head>
+<body>
+<main class="shell">
+  <header class="head">
+    <p class="eyebrow">Academy / 音乐 / 第 01 课</p>
+    <h1>玉击 <span class="cn" lang="es">Golpe de Jade</span></h1>
+    <p class="sub">这首中国风 techno 在浏览器里合成，不使用音频采样。</p>
+  </header>
+
+  <section class="deck" aria-labelledby="deck-title">
+    <div class="deck-head">
+      <h2 id="deck-title">起音的冲击</h2>
+      <button id="play" type="button" aria-pressed="false" class="play">▶ 播放</button>
+    </div>
+
+    <div class="transport">
+      <div class="tempo"><span>132</span> BPM</div>
+      <div id="bars" class="bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="now" id="now">小节 1</div>
+    </div>
+
+    <label class="control" for="attack">
+      <span class="control-name">起音</span>
+      <input id="attack" type="range" min="0" max="300" step="1" value="8">
+      <output id="attackOut" for="attack">8 ms</output>
+    </label>
+
+    <div class="presets" role="group" aria-label="起音预设">
+      <button type="button" data-ms="0">0 ms · 咔哒</button>
+      <button type="button" data-ms="10">10 ms · 冲击</button>
+      <button type="button" data-ms="60">60 ms · 柔和</button>
+      <button type="button" data-ms="200">200 ms · 渐强</button>
+    </div>
+
+    <div class="solo" role="group" aria-label="单独聆听">
+      <button type="button" data-solo="all" class="on">全部</button>
+      <button type="button" data-solo="kick">只听底鼓</button>
+      <button type="button" data-solo="pluck">只听古筝</button>
+    </div>
+
+    <canvas id="env" width="640" height="200" aria-label="ADSR 包络：起音是上升到峰值的一段"></canvas>
+    <p id="hint" class="hint" role="status">起音较短时，声音会突然出现。移动滑块，比较听感。</p>
+    <p class="note">二胡保持固定的慢起音；底鼓、贝斯和古筝随滑块变化。</p>
+  </section>
+</main>
+<script src="../attack-demo.js"></script>
+<script src="../bridge.js" defer></script>
+</body>
+</html>

@@ -16,6 +16,7 @@
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 
   /* ---------- patrones (16 pasos por compás) ---------- */
+  const zh = document.documentElement.lang === "zh-Hans";
   const kickPat = [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0];
   const hatPat  = [0,0,.55,.18, 0,0,.55,.18, 0,0,.55,.18, 0,0,.55,.18];
 
@@ -269,7 +270,7 @@
     nextTime = ctx.currentTime + 0.06;
     scheduler();
     timer = setInterval(scheduler, 25);
-    playBtn.textContent = '■ Parar';
+    playBtn.textContent = zh ? '■ 停止' : '■ Parar';
     playBtn.setAttribute('aria-pressed', 'true');
   }
 
@@ -277,7 +278,7 @@
     playing = false;
     if (timer) { clearInterval(timer); timer = null; }
     if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
-    playBtn.textContent = '▶ Tocar';
+    playBtn.textContent = zh ? '▶ 播放' : '▶ Tocar';
     playBtn.setAttribute('aria-pressed', 'false');
   }
 
@@ -288,7 +289,7 @@
       while (marks.length && marks[0].t <= now) {
         const m = marks.shift();
         barEls.forEach((el, k) => el.classList.toggle('on', k === m.bar));
-        nowEl.textContent = 'compás ' + (m.bar + 1);
+        nowEl.textContent = zh ? '小节 ' + (m.bar + 1) : 'compás ' + (m.bar + 1);
         if (m.pulse) {
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             deck.animate([{ boxShadow: "0 0 22px #52caff70" }, { boxShadow: "0 0 0 #52caff00" }], 240);
@@ -338,20 +339,20 @@
 
     x.fillStyle = '#efe9e1';
     x.font = '600 13px ui-sans-serif,system-ui,sans-serif';
-    x.fillText('attack', sx(0) + 8, base - 10);
+    x.fillText(zh ? '起音' : 'attack', sx(0) + 8, base - 10);
     x.fillStyle = '#c8323f';
     x.fillText(attackMs + ' ms', Math.min(sx(a) + 8, W - 84), top - 10);
     x.fillStyle = '#9a9187';
     x.font = '12px ui-sans-serif,system-ui,sans-serif';
-    x.fillText('silencio', pad, base + 24);
-    x.fillText('tiempo →', W - pad - 52, base + 24);
+    x.fillText(zh ? '静音' : 'silencio', pad, base + 24);
+    x.fillText(zh ? '时间 →' : 'tiempo →', W - pad - 52, base + 24);
   }
 
   function updateHint() {
-    if (attackMs <= 3) hint.textContent = 'Ataque casi instantáneo: clic y pegada máxima. El transitorio entra completo.';
-    else if (attackMs <= 25) hint.textContent = 'Golpe definido: el pico llega en milisegundos. Aquí vive la pegada del kick.';
-    else if (attackMs <= 90) hint.textContent = 'Golpe blando: el sonido crece en vez de aparecer. Pierde filo, gana cuerpo.';
-    else hint.textContent = 'Swell: el pico llega tarde. Ya no se siente golpe, se siente oleada.';
+    if (attackMs <= 3) hint.textContent = zh ? '起音几乎瞬时：能清楚听到瞬态的咔哒声。' : 'Ataque casi instantáneo: clic y pegada máxima. El transitorio entra completo.';
+    else if (attackMs <= 25) hint.textContent = zh ? '打击清晰：音量在几毫秒内达到峰值。' : 'Golpe definido: el pico llega en milisegundos. Aquí vive la pegada del kick.';
+    else if (attackMs <= 90) hint.textContent = zh ? '打击变柔：声音逐渐增强，边缘不再尖锐。' : 'Golpe blando: el sonido crece en vez de aparecer. Pierde filo, gana cuerpo.';
+    else hint.textContent = zh ? '峰值出现较晚：听起来像一阵渐强，而不是打击。' : 'Swell: el pico llega tarde. Ya no se siente golpe, se siente oleada.';
   }
 
   function setAttack(ms) {
@@ -365,7 +366,7 @@
   /* ---------- eventos ---------- */
   playBtn.addEventListener('click', () => {
     if (playing) stop();
-    else { try { start(); } catch (e) { hint.textContent = 'No se pudo iniciar el audio: ' + e.message; } }
+    else { try { start(); } catch (e) { hint.textContent = zh ? '无法启动音频。' : 'No se pudo iniciar el audio: ' + e.message; } }
   });
 
   attackIn.addEventListener('input', () => setAttack(+attackIn.value));
