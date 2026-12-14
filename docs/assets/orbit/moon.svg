@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><radialGradient id="moon" cx=".29" cy=".3" r=".74"><stop stop-color="#e7fcff"/><stop offset=".31" stop-color="#59e0ff"/><stop offset=".7" stop-color="#1164e5"/><stop offset="1" stop-color="#071d61"/></radialGradient></defs>
+<rect x="1" y="1" width="62" height="62" rx="15" fill="#071024"/>
+<circle cx="32" cy="32" r="24" fill="#153b7a"/>
+<circle cx="32" cy="32" r="21" fill="url(#moon)" stroke="#73e6ff" stroke-width="1.4"/>
+<path d="M16 31q8-9 20-7m-12 19q10-1 18-8" fill="none" stroke="#e7fcff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+</svg>

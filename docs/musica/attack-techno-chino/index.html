@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070e1c">
+<meta name="description" content="Aprende a reconocer el ataque de un sonido con Golpe de Jade, techno sintetizado en tu navegador. Lección gratuita de Linder.">
+<title>El attack: por qué el golpe golpea · Mi Vida Como Luna</title>
+<link rel="canonical" href="https://mividacomoluna.com/musica/attack-techno-chino/">
+<link rel="icon" href="../../assets/orbit/moon.svg">
+<link rel="stylesheet" href="../../assets/orbit/site.css">
+<script type="module" src="../../assets/orbit/orbit.js"></script>
+<script type="module" src="../../assets/orbit/lesson.js"></script>
+<link rel="stylesheet" href="lesson-language.css">
+<script defer src="lesson-language.js"></script>
+</head>
+<body class="music-sky">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="mast"><div class="wrap mast-inner">
+<a href="../../" class="brand"><img src="../../assets/orbit/moon.svg" alt="" width="26" height="26"> Mi Vida Como Luna</a>
+<nav aria-label="Principal"><a href="../../music/">Música</a><a href="../../#universo">Universo</a><a href="../../chapter-one/">Libro</a></nav>
+</div></header>
+<main id="main">
+<nav class="wrap lesson-languages" data-lesson-languages aria-label="Idioma de la lección"><a href="./?lang=es" hreflang="es" aria-current="page">Español</a><span aria-disabled="true"><span lang="zh-Hans">中文</span> <small>En preparación</small></span></nav>
+<header class="wrap hero lesson-hero">
+<div class="hero-copy"><p class="label">Música / Lección 01 / Linder</p><h1>El <em>attack</em>:<br>por qué el golpe golpea</h1><p class="lede">El ataque es el tiempo que tarda un sonido en llegar a su pico. Aprende a reconocerlo de oído con «Golpe de Jade» <span lang="zh-Hans">玉击</span>, techno de inspiración china a 132 BPM.</p></div>
+<figure class="hero-art"><div class="orbit" data-orbit="star" aria-hidden="true"><div class="visual-fallback"><span class="fallback-moon"></span><span class="fallback-twin"></span></div><span class="phase-loader"></span></div><figcaption><span>Golpe de Jade</span><span>132 BPM / re menor pentatónica</span></figcaption></figure>
+</header>
+<section class="wrap" aria-label="Laboratorio de Golpe de Jade">
+<iframe class="lesson-frame" data-attack-demo title="Golpe de Jade: sintetizador y control de ataque" src="demo/"></iframe>
+</section>
+<div class="wrap lesson-grid">
+<aside><p class="label">Escucha guiada</p><a href="demo/">Abrir la demo aparte ↗</a></aside>
+<article class="lesson-content">
+<section><h3>La pieza</h3><p>«Golpe de Jade» tiene ocho compases y usa las notas re, fa, sol, la y do. Empieza con un guzheng y un gong sintetizados. Luego entran el bombo, los platillos y el bajo. El erhu aparece en el quinto compás; el séptimo deja un espacio sin bombo y el octavo recupera el pulso con el gong. Los sonidos se generan con osciladores y ruido filtrado.</p></section>
+<section><h3>La subida y el primer golpe</h3><p>La envolvente ADSR describe cómo cambia el volumen: <strong>ataque</strong> (subida al pico), <strong>decaimiento</strong> (descenso inicial), <strong>sostenimiento</strong> (nivel que se mantiene) y <strong>liberación</strong> (caída final). El transitorio es el cambio rápido al comienzo de la forma de onda, como el clic de una baqueta o de una púa. Un ataque largo atenúa ese comienzo aunque el pico sea el mismo.</p>
+<p>Con <strong>0–5 ms</strong> oyes el clic con claridad; entre <strong>10 y 30 ms</strong> se suaviza. Entre <strong>50 y 90 ms</strong> aparece más gradualmente; a partir de <strong>150 ms</strong> el inicio se percibe como un ascenso. A 132 BPM, un pulso dura unos 455 ms y una semicorchea unos <strong class="attack-hot">114 ms</strong>. Un ataque de 150 ms tarda más de una semicorchea en llegar al pico y puede desdibujar los acentos rápidos.</p></section>
+<section><h3>Prueba de oído</h3><ol>
+<li>Escucha un ciclo completo a 8 ms. Identifica la entrada del bombo y la del erhu.</li>
+<li>Aísla el bombo. Compara 0, 10, 40, 80, 150 y 300 ms. ¿Cuándo deja de sentirse como un golpe?</li>
+<li>Vuelve a la mezcla y cambia de 5 a 80 ms. Identifica qué cambia en el bombo, el bajo y el brillo.</li>
+<li>Aísla el guzheng. Compara 2 ms con 150 ms y escucha después el erhu, cuyo ataque se mantiene en 90 ms.</li>
+<li>Pide a alguien que escoja 10 o 100 ms sin mostrarte el control. Trata de acertar cuatro de cinco veces. Explica el resultado usando la duración de la semicorchea.</li>
+</ol></section>
+<section><h3>Prueba el patrón en Strudel</h3><details><summary>Ver patrón reducido</summary>
+<pre><code>setcpm(132/4)
+stack(
+  s("bd*4").attack(0.002).gain(0.9),
+  note("d2 ~ d2 ~ d2 ~ a2 ~").s("sawtooth").lpf(420).attack(0.01).gain(0.5),
+  note("d4 ~ f4 ~ g4 ~ a4 ~ c5 ~ a4 ~ g4 ~ f4")
+    .s("triangle").attack(0.004).delay(0.25).room(0.3).gain(0.4),
+  s("hh*8").attack(0.001).gain(0.15)
+)</code></pre></details></section>
+</article>
+</div>
+</main>
+<footer class="wrap foot"><span>Mi Vida Como Luna · Lección de Linder</span><a href="../../music/">Volver a Música</a></footer>
+</body>
+</html>
